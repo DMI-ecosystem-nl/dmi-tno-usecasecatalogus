@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans, IBM_Plex_Sans_Condensed, IBM_Plex_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
+import Script from "next/script";
 import "./globals.css";
 
 const plex = IBM_Plex_Sans({
@@ -39,7 +39,12 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-[#FAFBFC]">
         {children}
-        <Analytics />
+        {/* Simple Analytics: privacy-first, no cookies. Visits count under the page's hostname, as added in the dashboard. */}
+        <Script src="https://scripts.simpleanalyticscdn.com/latest.js" strategy="afterInteractive" />
+        <noscript>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="https://queue.simpleanalyticscdn.com/noscript.gif" alt="" referrerPolicy="no-referrer-when-downgrade" />
+        </noscript>
       </body>
     </html>
   );
